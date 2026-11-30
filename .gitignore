@@ -4,3 +4,4 @@ android/
 
 # Builds exportados (publique o .exe em Releases, não no repositório)
 build/
+*.exe
