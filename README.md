@@ -2,7 +2,9 @@
 
 Minha jornada aprendendo desenvolvimento de jogos com **Godot 4** e **GDScript**, vindo do C#.
 
-## 🌃 Projeto 1 — Flappy-like Cyberpunk
+## 🌃 Projeto 1 — Neon Flap
+
+📁 Pasta: [`neon-flap/`](neon-flap)
 
 Um jogo estilo Flappy Bird para celular (retrato, 480x800), ambientado numa metrópole cyberpunk em pixel art.
 Desvie das torres neon, acumule pontos e tente bater o seu recorde.
@@ -48,12 +50,13 @@ Baixe o executável para Windows na página de [**Releases**](../../releases/lat
 ### 🛠️ Rodando o projeto
 
 1. Instale o [Godot 4.7](https://godotengine.org/download)
-2. Clone o repositório e abra o `project.godot` no Godot
+2. Clone o repositório e, no Godot, importe o `neon-flap/project.godot`
 3. Aperte `F5`
 
 ### 📁 Estrutura
 
 ```
+neon-flap/
 ├── main.tscn / main.gd           # Cena principal: spawn, pontos, pausa, game over, recorde
 ├── bird.tscn / bird.gd           # Personagem: gravidade, pulo, asas e sons
 ├── pipe_pair.tscn / pipe_pair.gd # Par de canos: movimento, colisão e pontuação

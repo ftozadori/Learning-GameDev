@@ -1,6 +1,10 @@
 # CLAUDE.md
 
-## Projeto
+Repositório **Learning GameDev** (https://github.com/ftozadori/Learning-GameDev): projetos de estudo de game dev.
+Cada jogo fica numa subpasta própria. Hoje: `neon-flap/` (projeto Godot — os caminhos abaixo são relativos a ela).
+O `.gitignore` da raiz ignora `.godot/` e `build/` em qualquer subpasta; o `.exe` vai em Releases, não no repo.
+
+## Projeto: Neon Flap (`neon-flap/`)
 Jogo estilo Flappy Bird para celular, feito em **Godot 4.7.2** com **GDScript**.
 - Orientação retrato, viewport **480x800** (`stretch/mode = canvas_items`, renderer `mobile`).
 - Ação de input `jump` definida em `project.godot`.
