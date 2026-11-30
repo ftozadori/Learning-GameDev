@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://clegul5tv7fcf"]
+
+[ext_resource type="Script" uid="uid://cu3cl8vooi58y" path="res://bird.gd" id="1_crnqq"]
+[ext_resource type="Texture2D" uid="uid://drgbpkt5qa6jo" path="res://Img/Avatar/avatar_sem_asas_128.png" id="1_g5k2s"]
+[ext_resource type="AudioStream" uid="uid://bi265sa0gyq0o" path="res://sounds/jump.wav" id="2_jump"]
+[ext_resource type="AudioStream" uid="uid://bncep83f8nf1r" path="res://sounds/bonus.wav" id="3_bonus"]
+[ext_resource type="Texture2D" uid="uid://tc4slxpcvrpc" path="res://Img/Avatar/asas_abertas_sem_fundo.png" id="4_wings_open"]
+[ext_resource type="Texture2D" uid="uid://cqlxheaq4jwic" path="res://Img/Avatar/asas_fechadas_sem_fundo.png" id="5_wings_closed"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_avatar"]
+custom_solver_bias = 0.569
+radius = 21.0
+height = 52.0
+
+[node name="Bird" type="CharacterBody2D" unique_id=45800858]
+position = Vector2(186, 246)
+script = ExtResource("1_crnqq")
+
+[node name="Wings" type="Node2D" parent="." unique_id=476338333]
+position = Vector2(-10, 6)
+
+[node name="WingsOpen" type="Sprite2D" parent="Wings" unique_id=1708780208]
+position = Vector2(1, 5)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("4_wings_open")
+centered = false
+offset = Vector2(-435, -320)
+
+[node name="WingsClosed" type="Sprite2D" parent="Wings" unique_id=343795284]
+position = Vector2(1.9999981, 3.9999924)
+scale = Vector2(0.10017631, 0.09538373)
+texture = ExtResource("5_wings_closed")
+centered = false
+offset = Vector2(-370, -200)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1120408033]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_g5k2s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1558682543]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_avatar")
+debug_color = Color(2.4065375e-06, 0.56772995, 0.85760474, 0.41960785)
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1342991274]
+stream = ExtResource("2_jump")
+
+[node name="BonusSound" type="AudioStreamPlayer" parent="." unique_id=797371878]
+stream = ExtResource("3_bonus")

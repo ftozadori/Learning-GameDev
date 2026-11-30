@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://pipe_pair.gd" id="1_pipe"]
+[ext_resource type="Texture2D" uid="uid://cm6vvme2ix8tr" path="res://Img/Pipes/cano_cyberpunk_pixel_art_transparente.png" id="2_pipe_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cap"]
+size = Vector2(94, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(66, 742)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_score"]
+size = Vector2(20, 200)
+
+[node name="PipePair" type="Node2D"]
+script = ExtResource("1_pipe")
+
+[node name="TopPipe" type="Area2D" parent="."]
+position = Vector2(0, -100)
+
+[node name="Visual" type="Node2D" parent="TopPipe"]
+scale = Vector2(1, -1)
+
+[node name="Pipe" type="Sprite2D" parent="TopPipe/Visual"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_pipe_tex")
+centered = false
+offset = Vector2(-208, 0)
+
+[node name="Extension" type="Sprite2D" parent="TopPipe/Visual"]
+position = Vector2(0, 380)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_pipe_tex")
+centered = false
+offset = Vector2(-208, 0)
+region_enabled = true
+region_rect = Rect2(0, 260, 416, 1268)
+
+[node name="CapShape" type="CollisionShape2D" parent="TopPipe"]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_cap")
+
+[node name="BodyShape" type="CollisionShape2D" parent="TopPipe"]
+position = Vector2(0, -429)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="BottomPipe" type="Area2D" parent="."]
+position = Vector2(0, 100)
+
+[node name="Visual" type="Node2D" parent="BottomPipe"]
+
+[node name="Pipe" type="Sprite2D" parent="BottomPipe/Visual"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_pipe_tex")
+centered = false
+offset = Vector2(-208, 0)
+
+[node name="Extension" type="Sprite2D" parent="BottomPipe/Visual"]
+position = Vector2(0, 380)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_pipe_tex")
+centered = false
+offset = Vector2(-208, 0)
+region_enabled = true
+region_rect = Rect2(0, 260, 416, 1268)
+
+[node name="CapShape" type="CollisionShape2D" parent="BottomPipe"]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_cap")
+
+[node name="BodyShape" type="CollisionShape2D" parent="BottomPipe"]
+position = Vector2(0, 429)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="ScoreZone" type="Area2D" parent="."]
+position = Vector2(50, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone"]
+shape = SubResource("RectangleShape2D_score")

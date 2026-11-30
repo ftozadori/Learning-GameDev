@@ -1,0 +1,6 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Builds exportados (publique o .exe em Releases, não no repositório)
+/build/

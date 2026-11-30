@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://bird.tscn" id="2_bird"]
+[ext_resource type="AudioStream" path="res://sounds/coin.wav" id="3_coin"]
+[ext_resource type="AudioStream" path="res://sounds/defeat.wav" id="4_defeat"]
+[ext_resource type="AudioStream" path="res://sounds/pause.wav" id="5_pause"]
+[ext_resource type="AudioStream" path="res://sounds/countdown_tick.wav" id="6_tick"]
+[ext_resource type="AudioStream" path="res://sounds/countdown_go.wav" id="7_go"]
+[ext_resource type="Texture2D" uid="uid://dumsyh6wacq0g" path="res://Img/BackGround/kizuna_background_seamless_960x1600.png" id="8_bg"]
+[ext_resource type="Script" path="res://background.gd" id="9_bg_script"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("9_bg_script")
+
+[node name="Tile1" type="Sprite2D" parent="Background"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_bg")
+centered = false
+
+[node name="Tile2" type="Sprite2D" parent="Background"]
+position = Vector2(480, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_bg")
+centered = false
+
+[node name="Bird" parent="." instance=ExtResource("2_bird")]
+position = Vector2(120, 400)
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 1.6
+autostart = true
+
+[node name="ScoreLabel" type="Label" parent="."]
+z_index = 10
+offset_right = 480.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_coin")
+
+[node name="DefeatSound" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("4_defeat")
+
+[node name="PauseSound" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("5_pause")
+
+[node name="CountdownTickSound" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("6_tick")
+
+[node name="CountdownGoSound" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("7_go")
+
+[node name="UI" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="PauseMenu" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="VBox" type="VBoxContainer" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -190.0
+offset_right = 170.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="UI/PauseMenu/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "PAUSADO"
+horizontal_alignment = 1
+
+[node name="RecordLabel" type="Label" parent="UI/PauseMenu/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Recorde: 0"
+horizontal_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="UI/PauseMenu/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Volume: 100%"
+horizontal_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="UI/PauseMenu/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+step = 5.0
+value = 100.0
+
+[node name="ResumeButton" type="Button" parent="UI/PauseMenu/VBox"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Voltar ao jogo"
+
+[node name="CountdownLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 160
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverMenu" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="UI/GameOverMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="VBox" type="VBoxContainer" parent="UI/GameOverMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -160.0
+offset_right = 170.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="UI/GameOverMenu/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "FIM DE JOGO"
+horizontal_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="UI/GameOverMenu/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Pontuação: 0"
+horizontal_alignment = 1
+
+[node name="BestScoreLabel" type="Label" parent="UI/GameOverMenu/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Recorde: 0"
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="UI/GameOverMenu/VBox"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Jogar novamente"
